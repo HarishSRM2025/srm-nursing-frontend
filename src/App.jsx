@@ -17,9 +17,11 @@ import DepartmentsPage from './Pages/DepartmentsPage'
 import GreenCampusPage from './Pages/GreenCampusPage'
 import ContactPage from './Pages/ContactPage'
 import EventsPage from './Pages/EventsPage'
+import EventCalendarPage from './Pages/EventCalendarPage'
 import CNEPage from './Pages/CNEPage'
 import EventDetailPage from './Pages/EventDetailPage'
 import ClubsPage from './Pages/ClubsPage'
+import LeadershipPage from './Pages/LeadershipPage'
 import Chatbot from './Components/Common/Chatbot'
 
 function App() {
@@ -34,6 +36,8 @@ function App() {
         <Route path="/student-achievements" element={<AchievementsPage key="student" type="student" />} />
         <Route path="/faculty-achievements" element={<AchievementsPage key="faculty" type="faculty" />} />
         <Route path="/events" element={<EventsPage/>} />
+        <Route path="/event-calendar" element={<EventCalendarPage/>} />
+        <Route path="/leadership" element={<LeadershipPage/>} />
         <Route path="/cne" element={<CNEPage/>} />
         <Route path="/events/:id" element={<EventDetailPage/>} />
         <Route path="/code-of-conduct" element={<CodeOfConduct_Responsive />} />

@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import LogoImg from '../../assets/images/Logo/logo.png'
 import organogramPdf from '../../PDF/SRMTCON_Organogram.pdf';
 import academicCalendarPdf from '../../PDF/Academic_Calendar_2026.pdf';
-import eventCalendarPdf from '../../PDF/Event _Calendar_2026.pdf';
 import {
   FaHospitalUser,
+  FaUserTie,
   FaNewspaper,
   FaCalendarAlt,
   FaCalendarCheck,
@@ -27,6 +27,17 @@ import { IoManSharp } from "react-icons/io5";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import axios from "axios";
 import { FaBuildingLock } from "react-icons/fa6";
+import { FiBell } from "react-icons/fi";
+import { calendarSchedule } from '../../Data/eventCalendarSchedule';
+
+const API_URL = import.meta.env.VITE_BACKEND_API_URL || 'http://localhost:5000';
+const EVENT_TIME_ZONE = 'Asia/Kolkata';
+const eventDateKey = (value) => {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: EVENT_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date(value)).reduce((result, part) => ({ ...result, [part.type]: part.value }), {});
+  return `${parts.year}-${parts.month}-${parts.day}`;
+};
 
 function DesktopSubmenu({ label, content, active, children }) {
   const [open, setOpen] = useState(false);
@@ -70,6 +81,37 @@ export default function Navbar() {
   const [newsletters, setNewsletters] = useState([]);
   const [statutes, setStatutes] = useState([]);
   const [affiliations, setAffiliations] = useState([]);
+  const [upcomingEvents, setUpcomingEvents] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    axios.get(`${API_URL}/api/events/get-all-events`, {
+      signal: controller.signal,
+      params: { page: 1, limit: 100, scope: 'events', sort: 'date-desc', activeOnly: 'true' },
+    }).then(({ data }) => {
+      if (controller.signal.aborted) return;
+      const todayKey = eventDateKey(new Date());
+      const combined = [...calendarSchedule, ...(Array.isArray(data.events) ? data.events : [])];
+      const upcoming = new Map();
+      combined.forEach((event) => {
+        if (!event.startDate || eventDateKey(event.startDate) < todayKey) return;
+        const key = `${eventDateKey(event.startDate)}-${event.title?.trim().toLowerCase()}`;
+        if (!upcoming.has(key)) upcoming.set(key, event);
+      });
+      setUpcomingEvents([...upcoming.values()]
+        .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+        .slice(0, 5));
+    }).catch(() => {
+      if (!controller.signal.aborted) {
+        const todayKey = eventDateKey(new Date());
+        setUpcomingEvents(calendarSchedule
+          .filter((event) => eventDateKey(event.startDate) >= todayKey)
+          .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+          .slice(0, 5));
+      }
+    });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -130,6 +172,7 @@ export default function Navbar() {
     {
       label: "About us",
       children: [
+        { icon: <FaUserTie />, label: "Leadership", href: "/leadership" },
         { icon: <FaSitemap />, label: "Organogram", href: organogramPdf, external: true },
         { icon: <IoManSharp />, label: "Code of Conduct", href: "/code-of-conduct" },
         {
@@ -177,7 +220,7 @@ export default function Navbar() {
       label: "Events",
       children: [
         { icon: <FaCalendarCheck />, label: "All Events", href: "/events" },
-        { icon: <FaCalendarAlt />, label: "Event Calendar", href: eventCalendarPdf, external: true },
+        { icon: <FaCalendarAlt />, label: "Event Calendar", href: "/event-calendar" },
       ],
     },
     
@@ -347,6 +390,28 @@ export default function Navbar() {
               </a>
             </li>
           </ul>
+
+          <div className="nav-announcement-wrap">
+            <Link to="/event-calendar" className="nav-event-announcement" aria-label={`${upcomingEvents.length} upcoming events. Open event calendar`}>
+              <FiBell aria-hidden="true" />
+              <span>Upcoming events</span>
+              <strong>{upcomingEvents.length}</strong>
+            </Link>
+            <div className="nav-event-announcement-popup">
+              <span className="nav-event-popup-title">Coming up</span>
+              {upcomingEvents.length ? upcomingEvents.map((event) => (
+                <Link
+                  className="nav-event-popup-item"
+                  key={`${event.startDate}-${event.title}`}
+                  to={`/event-calendar?month=${eventDateKey(event.startDate).slice(0, 7)}&event=${encodeURIComponent(event._id)}`}
+                >
+                  <span>{new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', timeZone: EVENT_TIME_ZONE }).format(new Date(event.startDate))}</span>
+                  <strong>{event.title}</strong>
+                </Link>
+              )) : <span className="nav-event-popup-empty">No upcoming events listed</span>}
+              <Link className="nav-event-popup-link" to="/event-calendar">Open event calendar <FaChevronRight aria-hidden="true" /></Link>
+            </div>
+          </div>
 
           <button className="nav-toggle" aria-label="Open navigation" aria-expanded={ocOpen} aria-controls="mobile-navigation" onClick={() => setOcOpen(true)}>
             <FaBars />

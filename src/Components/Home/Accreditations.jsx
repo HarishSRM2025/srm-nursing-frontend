@@ -1,28 +1,13 @@
 import { useEffect, useRef } from "react";
-import {
-  FaAward,
-  FaUserNurse,
-  FaUniversity,
-  FaShieldAlt,
-  FaHospital,
-  FaGlobeAsia,
-} from "react-icons/fa";
+import incLogo from '../../assets/images/accreditations/indian-nursing-council.png';
+import tnmgrmuLogo from '../../assets/images/accreditations/tnmgrmu-emblem.png';
+import tnncLogo from '../../assets/images/accreditations/tnnc-logo.png';
 
 /* ─── ACCREDITATIONS ─── */
 const accreds = [
-  // { icon: <FaAward />, name: "NAAC", desc: "National Assessment & Accreditation Council — Grade A" },
-  { icon: <FaUserNurse />, name: "INC", desc: "Indian Nursing Council — Fully Recognized Institution" },
-  { icon: <FaUniversity />, name: "TNMGRU", desc: "Tamil Nadu Dr. MGR Medical University — Affiliated" },
-  { icon: <FaShieldAlt />, name: "TNNMC", desc: "Tamil Nadu Nurses & Midwives Council — Registered" },
-];
-
-const partners = [
-  { icon: <FaHospital />, label: "AIIMS Delhi" },
-  { icon: <FaHospital />, label: "CMC Vellore" },
-  { icon: <FaHospital />, label: "Apollo Hospitals" },
-  { icon: <FaHospital />, label: "JIPMER Puducherry" },
-  { icon: <FaGlobeAsia />, label: "NHS UK" },
-  { icon: <FaGlobeAsia />, label: "UAE Hospitals" },
+  { logo: incLogo, name: "Indian Nursing Council", shortName: "INC", desc: "Recognized by the Indian Nursing Council." },
+  { logo: tnmgrmuLogo, name: "Tamil Nadu Dr. M.G.R. Medical University", shortName: "TNMGRMU", desc: "Affiliated to Tamil Nadu Dr. M.G.R. Medical University." },
+  { logo: tnncLogo, name: "Tamil Nadu Nurses and Midwives Council", shortName: "TNNMC", desc: "Recognized by the Tamil Nadu Nurses and Midwives Council." },
 ];
 
 export function Accreditations() {
@@ -40,16 +25,19 @@ export function Accreditations() {
     <section id="accreditations" className="accreditations-section" ref={sectionRef}>
       <div className="container">
         <div className="section-header reveal">
-          <div className="section-eyebrow">Accreditations & Affiliations</div>
-          <h2 className="section-title">Recognized by Leading Bodies</h2>
-          <p className="section-desc">Our credentials reflect our commitment to quality, compliance, and excellence in nursing education.</p>
+          <div className="section-eyebrow">Accreditation & Recognition</div>
+          <h2 className="section-title">Recognized by Nursing Authorities</h2>
+          <p className="section-desc">Our affiliations and recognition support quality nursing education and professional standards.</p>
         </div>
         <div className="accred-grid">
           {accreds.map((a, i) => (
             <div key={a.name} className={`accred-card reveal${i === 1 ? " reveal-delay-1" : i === 2 ? " reveal-delay-2" : i === 3 ? " reveal-delay-3" : ""}`}>
-              <div className="accred-logo">{a.icon}</div>
-              <div className="accred-name">{a.name}</div>
-              <div className="accred-desc">{a.desc}</div>
+              <div className="accred-logo-stage"><img src={a.logo} alt={`${a.shortName} logo`} /></div>
+              <div className="accred-card-copy">
+                <span className="accred-name">{a.shortName}</span>
+                <h3 className="accred-full-name">{a.name}</h3>
+                <p className="accred-desc">{a.desc}</p>
+              </div>
             </div>
           ))}
         </div>

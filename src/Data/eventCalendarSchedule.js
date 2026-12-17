@@ -1,0 +1,18 @@
+export const calendarSchedule = [
+  { _id: 'calendar-2026-10-01', startDate: '2026-10-01', title: 'Ayutha Pooja', activity: 'Pooja' },
+  { _id: 'calendar-2026-10-08', startDate: '2026-10-08', title: "Fresher’s Day", activity: 'Talent Show, Games & Culture' },
+  { _id: 'calendar-2026-10-10-mental-health', startDate: '2026-10-10', title: 'World Mental Health Day', activity: 'Skit' },
+  { _id: 'calendar-2026-10-11', startDate: '2026-10-11', title: 'Navarathri Celebration', activity: 'Devotional Songs & Dances' },
+  { _id: 'calendar-2026-10-12', startDate: '2026-10-12', title: 'World Arthritis Day', activity: 'Pamphlets, Poster Competition' },
+  { _id: 'calendar-2026-10-14', startDate: '2026-10-14', title: 'Global Hand Washing Day', activity: 'Poster' },
+  { _id: 'calendar-2026-10-29', startDate: '2026-10-29', title: 'World Stroke Day', activity: 'Preparing Model & Drawing Competition' },
+  { _id: 'calendar-2026-11-05', startDate: '2026-11-05', title: 'Diwali', activity: 'Greeting card making' },
+  { _id: 'calendar-2026-11-07', startDate: '2026-11-07', title: 'National Cancer Awareness Day', activity: 'Skit and Awareness Programme' },
+  { _id: 'calendar-2026-11-14-children', startDate: '2026-11-14', title: 'Children’s Day', activity: 'Visit to children home' },
+  { _id: 'calendar-2026-11-14-diabetes', startDate: '2026-11-14', title: 'World Diabetes Day', activity: 'FDP & Poster' },
+  { _id: 'calendar-2026-11-24', startDate: '2026-11-24', title: 'Thirukarthigai Deepam', activity: 'Lighting the lamp' },
+  { _id: 'calendar-2026-12-01', startDate: '2026-12-01', title: 'World AIDS Day', activity: 'Community Awareness Programme' },
+  { _id: 'calendar-2026-12-04', startDate: '2026-12-04', title: 'Thiru Karthigai Deepam', activity: 'Lighting the lamps' },
+  { _id: 'calendar-2026-12-19-sna', startDate: '2026-12-19', title: 'SNA Election', activity: 'Selecting SNA office bearer' },
+  { _id: 'calendar-2026-12-19-christmas', startDate: '2026-12-19', title: 'Christmas', activity: 'Meeting old age home' },
+];

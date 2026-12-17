@@ -38,9 +38,11 @@ export function WhyUs() {
         <div className="why-grid">
           {whyCards.map((card, i) => (
             <div key={card.title} className={`why-card reveal${i % 4 === 1 ? " reveal-delay-1" : i % 4 === 2 ? " reveal-delay-2" : i % 4 === 3 ? " reveal-delay-3" : ""}`}>
+              <span className="why-card-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div className="why-icon">{card.icon}</div>
               <div className="why-title">{card.title}</div>
               <p className="why-desc">{card.desc}</p>
+              <span className="why-card-accent" aria-hidden="true" />
             </div>
           ))}
         </div>

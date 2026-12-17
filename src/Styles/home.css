@@ -1205,6 +1205,28 @@
 }
 
 /* ─── PROGRAMS ─── */
+/* Leadership directory page widgets */
+.leadership-page .leadership-section { padding: 48px 0 88px; background: #f7f8fc; background-image: none; }
+.leadership-page .leadership-section::before { display: none; }
+.leadership-page .leadership-section .section-eyebrow { color: var(--accent-dark); }
+.leadership-page .leadership-section .section-eyebrow::before,
+.leadership-page .leadership-section .section-eyebrow::after { background: var(--accent-dark); }
+.leadership-page .leadership-section .section-title { color: var(--primary-dark); }
+.leadership-page .leadership-section .section-desc { color: var(--text-light); }
+.leadership-page .leadership-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.leadership-page .leader-card.featured { grid-column: auto; display: flex; flex-direction: column; border: 1px solid #e8e5ef; background: #fff; box-shadow: 0 9px 26px rgba(47, 27, 92, .07); backdrop-filter: none; }
+.leadership-page .leader-card.featured:hover { border-color: #c8c0dc; box-shadow: 0 16px 34px rgba(47, 27, 92, .13); }
+.leadership-page .leader-card.featured .lc-photo { height: 250px; min-height: 250px; }
+.leadership-page .leader-card.featured .lc-info { padding: 24px; }
+.leadership-page .leader-card.featured .lc-name { color: var(--primary-dark); font-size: 21px; }
+.leadership-page .leader-card.featured .lc-desc { color: var(--text-light); font-size: 14px; line-height: 1.7; }
+.leadership-page .lc-role-tag { background: #f1eff8; border-color: #e5e0f0; color: var(--primary); }
+.leadership-page .lc-qual { color: #686379; }
+.leadership-page .lc-divider { background: #e9e6f0; }
+.leadership-page .lc-read-more { color: var(--primary); }
+@media (max-width: 900px) { .leadership-page .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .leadership-page .leadership-grid { grid-template-columns: 1fr; } }
+
 .programs-section {
   background: linear-gradient(160deg, #f0f5ff 0%, #ffffff 50%, #f4f9f8 100%);
   position: relative;
@@ -1416,63 +1438,89 @@
 
 /* ─── WHY CHOOSE US ─── */
 .why-section {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, #0f2d45 50%, #1a4a6b 100%);
+  background: #fff;
 }
 
-.why-section .section-title { color: var(--white); }
-.why-section .section-desc { color: rgba(255,255,255,0.6); }
-.why-section .section-eyebrow { color: var(--accent-light); }
+.why-section .section-title { color: var(--primary-dark); }
+.why-section .section-desc { color: var(--text-light); }
+.why-section .section-eyebrow { color: var(--accent-dark); }
 .why-section .section-eyebrow::before,
-.why-section .section-eyebrow::after { background: var(--accent-light); }
+.why-section .section-eyebrow::after { background: var(--accent-dark); }
 
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .why-card {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-lg);
-  padding: 34px 28px;
-  transition: var(--transition);
-  backdrop-filter: blur(8px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 285px;
+  padding: 28px 26px 32px;
+  border: 1px solid #e9e5f1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff 0%, #fbfaff 100%);
+  box-shadow: 0 8px 24px rgba(47, 27, 92, .055);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
-.why-card:hover {
-  background: rgba(255,255,255,0.09);
-  transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-  border-color: rgba(57,182,201,0.3);
+.why-card::before {
+  position: absolute;
+  z-index: -1;
+  top: -55px;
+  right: -45px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(75, 46, 131, .045);
+  content: '';
+  transition: transform .3s ease;
 }
+.why-card:hover {
+  background: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(47, 27, 92, .12);
+  border-color: rgba(75, 46, 131, .28);
+}
+.why-card:hover::before { transform: scale(1.25); }
+.why-card-number { position: absolute; top: 22px; right: 22px; color: #b5aec8; font-family: var(--font-display); font-size: 13px; font-weight: 900; letter-spacing: .08em; }
 
 .why-icon {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  border-radius: 16px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(145deg, #5c3b99, #38226c);
+  border-radius: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   color: white;
-  margin-bottom: 22px;
-  box-shadow: 0 8px 24px rgba(15,140,166,0.3);
+  margin-bottom: 20px;
+  box-shadow: 0 8px 18px rgba(75, 46, 131, .22);
 }
 
 .why-title {
   font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 9px;
+  line-height: 1.35;
 }
 
 .why-desc {
-  font-size: 15.5px;
-  color: rgba(255,255,255,0.6);
-  line-height: 1.75;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+.why-card-accent { position: absolute; right: 26px; bottom: 0; left: 26px; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--primary), var(--accent-light)); opacity: .55; transition: opacity .2s ease, transform .2s ease; transform: scaleX(.35); transform-origin: left; }
+.why-card:hover .why-card-accent { opacity: 1; transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card, .why-card::before, .why-card-accent { transition: none; }
 }
 
 @media (max-width: 1100px) {
@@ -1490,51 +1538,85 @@
 
 .accred-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   margin-bottom: 60px;
 }
 
 .accred-card {
-  background: var(--off-white);
-  border: 1px solid var(--light-gray);
-  border-radius: var(--radius-lg);
-  padding: 36px 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 350px;
+  overflow: hidden;
+  padding: 24px 22px 26px;
+  border: 1px solid #e8e5ee;
+  border-radius: 14px;
+  background: #fff;
   text-align: center;
-  transition: var(--transition);
+  box-shadow: 0 5px 18px rgba(47, 27, 92, .04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
 .accred-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-light);
+  transform: translateY(-4px);
+  border-color: #cfc7dd;
+  box-shadow: 0 12px 28px rgba(47, 27, 92, .09);
 }
 
-.accred-logo {
-  width: 64px;
-  height: 64px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  color: white;
-  margin: 0 auto 16px;
+.accred-logo-stage {
+  display: grid;
+  width: 100%;
+  height: 154px;
+  place-items: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #f8f7fa;
 }
-
+.accred-logo-stage img {
+  display: block;
+  max-width: 180px;
+  max-height: 130px;
+  object-fit: contain;
+}
+.accred-card-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; padding: 18px 4px 0; }
 .accred-name {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f0edf6;
+  color: #594586;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.accred-full-name {
+  max-width: 290px;
+  min-height: 0;
+  margin: 0 0 9px;
+  color: var(--primary-dark);
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 800;
-  color: var(--primary);
-  margin-bottom: 8px;
+  line-height: 1.35;
+}
+.accred-desc {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 
-.accred-desc {
-  font-size: 13px;
-  color: var(--text-light);
-  line-height: 1.6;
+/* Logo-led recognition cards use a distinct, institutional layout. */
+.accreditations-section .section-header { margin-bottom: 34px; }
+.accreditations-section .accred-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1050px; margin: 0 auto; }
+
+@media (max-width: 600px) {
+  .accreditations-section .accred-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .accreditations-section .accred-card { min-height: 0; }
 }
 
 .partners-label {
@@ -2302,5 +2384,52 @@
     background: rgba(15, 23, 42, 0.6);
     border-color: rgba(255, 255, 255, 0.2);
   }
+}
+
+/* Leadership profile and detail dialog refinements */
+.leadership-page .leadership-section .section-header { max-width: 760px; margin-right: auto; margin-left: auto; }
+.leadership-page .leadership-grid { align-items: stretch; }
+.leadership-page .leader-card.featured { border-radius: 18px; }
+.leadership-page .leader-card.featured .lc-photo { position: relative; height: 235px; min-height: 235px; }
+.leadership-page .leader-card.featured .lc-photo-bg { min-height: 100%; }
+.leadership-page .leader-card.featured .lc-photo-img { object-position: center 22%; }
+.leadership-page .leader-card.featured .lc-badge { max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leadership-page .leader-card.featured .lc-info { padding: 22px; }
+.leadership-page .leader-card.featured .lc-role-tag { margin-bottom: 12px; }
+.leadership-page .leader-card.featured .lc-name { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+.leadership-page .leader-card.featured .lc-desc { margin: 0; font-size: 13px; line-height: 1.65; }
+.leadership-page .leader-card.featured .lc-read-more { margin: 14px 0 0; padding: 8px 12px; border-color: #e0dbea; border-radius: 9px; color: var(--primary); }
+.leadership-page .leader-card.featured .lc-read-more:hover { background: #f2eff8; }
+
+.leader-modal-overlay { z-index: 1200; padding: 24px; background: rgba(35, 24, 67, .68); backdrop-filter: blur(7px); }
+.leader-modal-content { width: min(980px, 100%); height: min(650px, 84vh); max-height: 84vh; border: 1px solid rgba(255,255,255,.7); border-radius: 22px; background: #fff; box-shadow: 0 28px 90px rgba(20, 13, 45, .32); }
+.leader-modal-grid { height: 100%; min-height: 0; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); }
+.leader-modal-photo-side { min-height: 100%; }
+.leader-modal-img { object-position: center 20%; }
+.leader-modal-info-side { min-height: 0; padding: 42px 44px 36px; color: #37334b; }
+.leader-modal-info-side .lc-role-tag { margin: 0 0 14px; background: #f1eff8; border-color: #e5e0f0; color: var(--primary); }
+.leader-modal-name { margin: 0; color: var(--primary-dark); font-size: clamp(25px, 3vw, 34px); line-height: 1.2; }
+.leader-modal-info-side .lc-qual { margin-top: 10px; color: #686379; }
+.leader-modal-info-side .lc-divider { margin: 20px 0 0; background: #e9e6f0; }
+.leader-modal-scroll-desc { min-height: 0; margin-top: 17px; padding: 0 12px 4px 0; }
+.leader-modal-para { margin: 0 0 14px; color: #5f5b70; font-size: 14px; line-height: 1.8; }
+.leader-modal-scroll-desc::-webkit-scrollbar-track { background: #f1eff5; }
+.leader-modal-scroll-desc::-webkit-scrollbar-thumb { background: #c7c1d6; }
+.leader-modal-close { top: 14px; right: 14px; width: 38px; height: 38px; border-color: #e3dfeb; background: #fff; color: var(--primary-dark); box-shadow: 0 4px 14px rgba(20,13,45,.12); }
+.leader-modal-close:hover { background: #f1eff8; }
+
+@media (max-width: 768px) {
+  .leader-modal-overlay { padding: 12px; }
+  .leader-modal-content { height: auto; max-height: 94vh; border-radius: 18px; }
+  .leader-modal-grid { height: auto; min-height: 0; grid-template-columns: 1fr; }
+  .leader-modal-photo-side { height: 230px; min-height: 230px; }
+  .leader-modal-info-side { padding: 25px 23px; }
+  .leader-modal-scroll-desc { max-height: 36vh; overflow-y: auto; padding-right: 8px; }
+  .leader-modal-close { top: 12px; right: 12px; background: rgba(255,255,255,.94); }
+}
+
+@media (max-width: 600px) {
+  .leadership-page .leadership-section { padding: 32px 0 58px; }
+  .leadership-page .leader-card.featured .lc-photo { height: 220px; min-height: 220px; }
 }
 

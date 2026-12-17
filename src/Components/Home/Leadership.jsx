@@ -95,15 +95,14 @@ function LeaderCard({ leader, index, onReadMore }) {
           <p className="lc-desc">{displayText}</p>
         </div>
 
-        {needsTruncate && (
-          <button
-            className="lc-read-more"
-            onClick={() => onReadMore(leader)}
-          >
-            <span>Read More</span>
-            <FaArrowRight className="lc-rm-icon" />
-          </button>
-        )}
+        <button
+          className="lc-read-more"
+          onClick={() => onReadMore(leader)}
+          aria-label={`View ${leader.Name}'s full profile`}
+        >
+          <span>View Profile</span>
+          <FaArrowRight className="lc-rm-icon" />
+        </button>
       </div>
     </div>
   );
@@ -152,13 +151,16 @@ export default function Leadership() {
 
   // Lock body scroll when modal is active
   useEffect(() => {
-    if (activeLeader) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!activeLeader) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setActiveLeader(null);
+    };
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
     };
   }, [activeLeader]);
 
@@ -202,11 +204,17 @@ export default function Leadership() {
       {activeLeader && (
         <div
           className="leader-modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setActiveLeader(null);
+          }}
           onClick={() => setActiveLeader(null)}
         >
           <div
             className="leader-modal-content"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="leader-modal-title"
           >
             <button
               className="leader-modal-close"
@@ -241,7 +249,7 @@ export default function Leadership() {
                 <div className="lc-role-tag">
                   {getRoleIcon(activeLeader.Designation)} {activeLeader.Designation}
                 </div>
-                <h3 className="leader-modal-name">{activeLeader.Name}</h3>
+                <h3 className="leader-modal-name" id="leader-modal-title">{activeLeader.Name}</h3>
                 {activeLeader.Degree && (
                   <div className="lc-qual">
                     <FaGraduationCap /> {activeLeader.Degree}
